@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "title": "Taller de Kamado: Dominando la Cerámica",
+      "slug": "taller-kamado-ceramica",
+      "date": "15 Jul 2026",
+      "time": "10:00 AM",
+      "location": "Showroom SnS Grills, Mérida",
+      "image": "/images/events/taller-kamado.jpg",
+      "attendees": 8,
+      "maxAttendees": 12,
+      "category": "Taller",
+      "price": "$1,500 MXN"
+    },
+    {
+      "id": "2",
+      "title": "Cata de Carnes Maduradas",
+      "slug": "cata-carnes-maduradas",
+      "date": "22 Jul 2026",
+      "time": "7:00 PM",
+      "location": "Showroom SnS Grills, Mérida",
+      "image": "/images/events/cata-carnes.jpg",
+      "attendees": 15,
+      "maxAttendees": 20,
+      "category": "Cata",
+      "price": "$800 MXN"
+    },
+    {
+      "id": "3",
+      "title": "Masterclass: BBQ Texas Style",
+      "slug": "masterclass-bbq-texas",
+      "date": "29 Jul 2026",
+      "time": "11:00 AM",
+      "location": "Showroom SnS Grills, Mérida",
+      "image": "/images/events/bbq-texas.jpg",
+      "attendees": 10,
+      "maxAttendees": 15,
+      "category": "Masterclass",
+      "price": "$2,000 MXN"
+    }
+  ]
+}

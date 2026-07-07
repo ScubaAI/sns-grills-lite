@@ -1,0 +1,40 @@
+{
+  "categories": [
+    {
+      "id": "kamado",
+      "name": "Kamados",
+      "slug": "kamado",
+      "description": "Parrillas de cerámica premium para cocción lenta y precisa",
+      "icon": "flame",
+      "productCount": 8,
+      "image": "/images/categories/kamado.jpg"
+    },
+    {
+      "id": "offset",
+      "name": "Offset Smokers",
+      "slug": "offset",
+      "description": "Ahumadores tradicionales para BBQ estilo americano",
+      "icon": "wind",
+      "productCount": 5,
+      "image": "/images/categories/offset.jpg"
+    },
+    {
+      "id": "accesorios",
+      "name": "Accesorios",
+      "slug": "accesorio",
+      "description": "Herramientas y complementos para el grillmaster",
+      "icon": "utensils",
+      "productCount": 25,
+      "image": "/images/categories/accesorios.jpg"
+    },
+    {
+      "id": "carbon",
+      "name": "Carbón y Leña",
+      "slug": "carbon",
+      "description": "Combustibles premium para el mejor asado",
+      "icon": "package",
+      "productCount": 12,
+      "image": "/images/categories/carbon.jpg"
+    }
+  ]
+}

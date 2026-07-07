@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"],
+      "@/components/*": ["./components/*"],
+      "@/components/ui/*": ["./components/ui/*"],
+      "@/components/layout/*": ["./components/layout/*"],
+      "@/components/landing/*": ["./components/landing/*"],
+      "@/components/shop/*": ["./components/shop/*"],
+      "@/components/payment/*": ["./components/payment/*"],
+      "@/components/forms/*": ["./components/forms/*"],
+      "@/components/shared/*": ["./components/shared/*"],
+      "@/components/sanity/*": ["./components/sanity/*"],
+      "@/components/animations/*": ["./components/animations/*"],
+      "@/lib/*": ["./lib/*"],
+      "@/lib/utils/*": ["./lib/utils/*"],
+      "@/lib/hooks/*": ["./lib/hooks/*"],
+      "@/lib/constants/*": ["./lib/constants/*"],
+      "@/lib/types/*": ["./lib/types/*"],
+      "@/lib/btcpay/*": ["./lib/btcpay/*"],
+      "@/lib/sanity/*": ["./lib/sanity/*"],
+      "@/lib/ai/*": ["./lib/ai/*"],
+      "@/data/*": ["./data/*"],
+      "@/public/*": ["./public/*"],
+      "@/styles/*": ["./styles/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

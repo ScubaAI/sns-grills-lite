@@ -1,0 +1,74 @@
+{
+  "featuredProducts": [
+    {
+      "id": "1",
+      "name": "Kamado Cerámico SnS 21\"",
+      "slug": "kamado-ceramico-21",
+      "price": 24500,
+      "currency": "MXN",
+      "image": "/images/products/kamado-21.jpg",
+      "category": "Kamado",
+      "isFeatured": true,
+      "rating": 5,
+      "badge": "Más Vendido"
+    },
+    {
+      "id": "2",
+      "name": "Offset Smoker SnS Pro 16\"",
+      "slug": "offset-smoker-pro-16",
+      "price": 18900,
+      "currency": "MXN",
+      "image": "/images/products/offset-pro-16.jpg",
+      "category": "Offset",
+      "isFeatured": true,
+      "rating": 5,
+      "badge": "Nuevo"
+    },
+    {
+      "id": "3",
+      "name": "Kamado Cerámico SnS 16\"",
+      "slug": "kamado-ceramico-16",
+      "price": 19500,
+      "currency": "MXN",
+      "image": "/images/products/kamado-16.jpg",
+      "category": "Kamado",
+      "isFeatured": true,
+      "rating": 4,
+      "badge": "Popular"
+    },
+    {
+      "id": "4",
+      "name": "Inserto Slow 'N Sear",
+      "slug": "inserto-slow-n-sear",
+      "price": 4500,
+      "currency": "MXN",
+      "image": "/images/products/inserto-sns.jpg",
+      "category": "Accesorio",
+      "isFeatured": true,
+      "rating": 5,
+      "badge": "Esencial"
+    },
+    {
+      "id": "5",
+      "name": "Carbón Vegetal Premium 10kg",
+      "slug": "carbon-vegetal-premium-10kg",
+      "price": 450,
+      "currency": "MXN",
+      "image": "/images/products/carbon-premium.jpg",
+      "category": "Carbón",
+      "isFeatured": true,
+      "rating": 5
+    },
+    {
+      "id": "6",
+      "name": "Kit de Herramientas BBQ Pro",
+      "slug": "kit-herramientas-bbq-pro",
+      "price": 2800,
+      "currency": "MXN",
+      "image": "/images/products/kit-herramientas.jpg",
+      "category": "Accesorio",
+      "isFeatured": true,
+      "rating": 4
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+/* ============================================
+   SnS Grills Lite - Utility Classes
+   Clases de utilidad para acelerar el desarrollo
+   ============================================ */
+
+/* ============================================
+   🎨 UTILIDADES DE COLOR Y FONDO
+   ============================================ */
+
+/* Fondos con textura sutil */
+.bg-texture-limestone {
+  background-color: var(--limestone-light);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(232, 93, 4, 0.04) 0%, transparent 50%);
+}
+
+.bg-texture-ember {
+  background-color: var(--charcoal-dark);
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(232, 93, 4, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 186, 8, 0.1) 0%, transparent 40%);
+}
+
+.bg-texture-smoke {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 26, 0.95) 0%,
+    rgba(64, 64, 64, 0.9) 50%,
+    rgba(26, 26, 26, 0.95) 100%
+  );
+}
+
+/* Gradientes de marca */
+.gradient-fire-diagonal {
+  background: linear-gradient(135deg, var(--fire-orange) 0%, var(--fire-red) 100%);
+}
+
+.gradient-ember-radial {
+  background: radial-gradient(
+    circle at center,
+    var(--flame-glow) 0%,
+    var(--fire-orange) 50%,
+    var(--fire-red) 100%
+  );
+}
+
+.gradient-earth-horizontal {
+  background: linear-gradient(90deg, var(--earth-brown) 0%, var(--earth-clay) 100%);
+}
+
+.gradient-limestone-vertical {
+  background: linear-gradient(180deg, var(--limestone-light) 0%, var(--limestone-medium) 100%);
+}
+
+/* ============================================
+   🔤 UTILIDADES DE TIPOGRAFÍA
+   ============================================ */
+
+/* Títulos cinematográficos */
+.text-display {
+  font-family: var(--font-oswald);
+  font-size: var(--heading-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-heading-xl {
+  font-family: var(--font-oswald);
+  font-size: var(--heading-xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.text-heading-lg {
+  font-family: var(--font-oswald);
+  font-size: var(--heading-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.text-heading-md {
+  font-family: var(--font-oswald);
+  font-size: var(--heading-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.text-heading-sm {
+  font-family: var(--font-oswald);
+  font-size: var(--heading-sm);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.text-body-lg {
+  font-family: var(--font-inter);
+  font-size: var(--body-lg);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+}
+
+.text-body-md {
+  font-family: var(--font-inter);
+  font-size: var(--body-md);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+}
+
+.text-body-sm {
+  font-family: var(--font-inter);
+  font-size: var(--body-sm);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+}
+
+.text-quote {
+  font-family: var(--font-playfair);
+  font-size: var(--quote-dramatic);
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--leading-loose);
+  color: var(--earth-brown);
+}
+
+.text-label {
+  font-family: var(--font-oswald);
+  font-size: var(--label-cinematic);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+}
+
+.text-button {
+  font-family: var(--font-oswald);
+  font-size: var(--button-standard);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+/* ============================================
+   🎭 UTILIDADES DE BORDES Y SOMBRAS
+   ============================================ */
+
+/* Bordes con gradiente */
+.border-gradient-fire {
+  position: relative;
+  background: var(--limestone-light);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.border-gradient-fire::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+  z-index: -1;
+}
+
+/* Sombras compuestas */
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-card-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.shadow-button {
+  box-shadow: var(--shadow-button);
+}
+
+.shadow-button-hover {
+  box-shadow: var(--shadow-button-hover);
+}
+
+.shadow-glow-fire {
+  box-shadow: var(--shadow-glow);
+}
+
+.shadow-glow-strong {
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.shadow-glow-intense {
+  box-shadow: var(--shadow-glow-intense);
+}
+
+/* ============================================
+   🎬 UTILIDADES DE ANIMACIÓN
+   ============================================ */
+
+/* Transiciones base */
+.transition-fire {
+  transition: all 0.3s var(--ease-fire);
+}
+
+.transition-coal {
+  transition: all 0.4s var(--ease-coal);
+}
+
+.transition-smoke {
+  transition: all 0.5s var(--ease-smoke);
+}
+
+.transition-wood {
+  transition: all 0.6s var(--ease-wood);
+}
+
+.transition-cinematic {
+  transition: all 1s var(--ease-cinematic);
+}
+
+/* Delays para stagger */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* ============================================
+   📐 UTILIDADES DE LAYOUT
+   ============================================ */
+
+/* Container responsive */
+.container-sns {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+  max-width: 1280px;
+}
+
+@media (min-width: 768px) {
+  .container-sns {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-24);
+  }
+}
+
+/* Grid helpers */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+.grid-auto-fill {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+/* Flex helpers */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   🎯 UTILIDADES DE INTERACCIÓN
+   ============================================ */
+
+/* Cursor personalizado */
+.cursor-fire {
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-fire);
+}
+
+.cursor-fire:hover {
+  transform: scale(1.05);
+}
+
+/* Focus ring custom */
+.focus-ring-fire:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 2px var(--limestone-light),
+    0 0 0 4px var(--fire-orange);
+}
+
+/* Tap effect para móvil */
+.tap-scale {
+  transition: transform 0.15s var(--ease-coal);
+}
+
+.tap-scale:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   🖼️ UTILIDADES DE IMAGEN
+   ============================================ */
+
+/* Aspect ratios */
+.aspect-product {
+  aspect-ratio: 4 / 5;
+}
+
+.aspect-hero {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+/* Image overlays */
+.overlay-ember {
+  position: relative;
+}
+
+.overlay-ember::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 93, 4, 0.1) 50%,
+    rgba(220, 47, 2, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.overlay-cinematic {
+  position: relative;
+}
+
+.overlay-cinematic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 26, 0.2) 0%,
+    rgba(26, 26, 26, 0.6) 100%
+  );
+  pointer-events: none;
+}
+
+/* Image loading */
+.image-loading {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-smoke);
+}
+
+.image-loaded {
+  opacity: 1;
+}
+
+/* ============================================
+   🎨 UTILIDADES ESPECIALES (Lite Edition)
+   ============================================ */
+
+/* Glassmorphism "Humo y Cristal" */
+.glass-humo {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(196, 181, 160, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(92, 61, 46, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-cristal {
+  background: rgba(245, 240, 232, 0.4);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Efecto de calor distorsionado */
+.heat-effect {
+  position: relative;
+}
+
+.heat-effect::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 93, 4, 0.08) 0%,
+    transparent 70%
+  );
+  animation: heatPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Textura de piedra caliza */
+.texture-limestone {
+  background-image: 
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* ============================================
+   📱 UTILIDADES RESPONSIVE
+   ============================================ */
+
+/* Hide en móvil */
+@media (max-width: 767px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+/* Hide en desktop */
+@media (min-width: 768px) {
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+
+/* Solo móvil */
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* Solo desktop */
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+/node_modules
+/.next
+/.sanity
+/out
+/.vercel
+.env*.local
+*.log
+.DS_Store

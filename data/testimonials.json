@@ -1,0 +1,31 @@
+{
+  "testimonials": [
+    {
+      "id": "1",
+      "quote": "La Kamado SnS cambió completamente mi forma de hacer asados. La precisión de temperatura es increíble y los resultados son espectaculares.",
+      "author": "Carlos Méndez",
+      "role": "Grillmaster Amateur",
+      "location": "Mérida, Yucatán",
+      "avatar": "/images/testimonials/carlos.jpg",
+      "rating": 5
+    },
+    {
+      "id": "2",
+      "quote": "El equipo de SnS Grills me asesoró perfectamente. La demostración en vivo me convenció de que esta era la parrilla ideal para mi restaurante.",
+      "author": "María González",
+      "role": "Chef Profesional",
+      "location": "Progreso, Yucatán",
+      "avatar": "/images/testimonials/maria.jpg",
+      "rating": 5
+    },
+    {
+      "id": "3",
+      "quote": "Llevaba años buscando una parrilla de calidad profesional. SnS Grills no solo me vendió una parrilla, me vendió una experiencia completa.",
+      "author": "Roberto Sánchez",
+      "role": "Empresario",
+      "location": "Valladolid, Yucatán",
+      "avatar": "/images/testimonials/roberto.jpg",
+      "rating": 5
+    }
+  ]
+}

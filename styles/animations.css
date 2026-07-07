@@ -1,0 +1,405 @@
+/* ============================================
+   SnS Grills Lite - Animations
+   "El Corazón Cinematográfico"
+   ============================================ */
+
+/* ============================================
+   🔥 KEYFRAMES PRINCIPALES
+   ============================================ */
+
+/* Revelado de fuego - Entrada dramática */
+@keyframes flameRise {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+    filter: blur(8px);
+  }
+  60% {
+    transform: translateY(-10px) scale(1.05);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Brillo de brasas - Pulsación orgánica */
+@keyframes emberGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(232, 93, 4, 0.3);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 50px rgba(232, 93, 4, 0.6),
+      0 0 80px rgba(255, 214, 0, 0.3);
+  }
+}
+
+/* Elevación de humo - Salida etérea */
+@keyframes smokeRise {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2) translateY(-40px);
+    filter: blur(12px);
+  }
+}
+
+/* Desvanecimiento de humo - Entrada suave */
+@keyframes smokeFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Revelado de piedra - Clip-path dramático */
+@keyframes stoneReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Parpadeo de llama - Icono animado */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  25% {
+    transform: scaleY(1.05) scaleX(0.95);
+  }
+  50% {
+    transform: scaleY(0.95) scaleX(1.05);
+  }
+  75% {
+    transform: scaleY(1.02) scaleX(0.98);
+  }
+}
+
+/* Rotación de gradiente - Efecto premium */
+@keyframes gradientRotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Pulso lento - Badges destacados */
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+/* Flotar - Elementos suspendidos */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Shake - Error o atención */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+/* Slide in - Notificaciones */
+@keyframes slideInRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide out - Notificaciones */
+@keyframes slideOutRight {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Fade in up - Revelado elegante */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale in - Modales */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shimmer - Loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Border glow - Enfoque cinematográfico */
+@keyframes borderGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(232, 93, 4, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(232, 93, 4, 0);
+  }
+}
+
+/* ============================================
+   🎭 CLASES DE ANIMACIÓN UTILITARIAS
+   ============================================ */
+
+/* Animaciones de entrada */
+.animate-flame-rise {
+  animation: flameRise 0.6s var(--ease-fire) forwards;
+}
+
+.animate-ember-glow {
+  animation: emberGlow 2s var(--ease-coal) infinite;
+}
+
+.animate-smoke-rise {
+  animation: smokeRise 0.4s var(--ease-smoke) forwards;
+}
+
+.animate-smoke-fade {
+  animation: smokeFade 0.4s var(--ease-smoke) forwards;
+}
+
+.animate-stone-reveal {
+  animation: stoneReveal 0.5s var(--ease-coal) forwards;
+}
+
+.animate-flame-flicker {
+  animation: flameFlicker 2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-gradient-rotate {
+  background-size: 200% 200%;
+  animation: gradientRotate 3s ease infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s var(--ease-fire);
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s var(--ease-fire) forwards;
+}
+
+.animate-slide-out-right {
+  animation: slideOutRight 0.5s var(--ease-smoke) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s var(--ease-wood) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s var(--ease-ember) forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+.animate-border-glow {
+  animation: borderGlow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   🎬 ANIMACIONES COMPUESTAS (Cinematográficas)
+   ============================================ */
+
+/* Hero reveal - Secuencia dramática */
+.animate-hero-reveal {
+  animation: 
+    fadeInUp 1.2s var(--ease-cinematic) forwards,
+    flameRise 1.4s var(--ease-fire) forwards;
+}
+
+/* Card entrance - Con stagger */
+.animate-card-entrance {
+  opacity: 0;
+  animation: fadeInUp 0.7s var(--ease-wood) forwards;
+}
+
+/* Stagger delays para cards */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* ============================================
+   🎯 HOVER ANIMATIONS (Interactivas)
+   ============================================ */
+
+/* Hover lift - Elevación con sombra */
+.hover-lift {
+  transition: 
+    transform 0.4s var(--ease-coal),
+    box-shadow 0.4s var(--ease-coal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Hover glow - Brillo al pasar */
+.hover-glow {
+  transition: 
+    box-shadow 0.4s var(--ease-fire),
+    transform 0.4s var(--ease-fire);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow-strong);
+  transform: scale(1.02);
+}
+
+/* Hover scale - Escala sutil */
+.hover-scale {
+  transition: transform 0.3s var(--ease-fire);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Hover border - Borde animado */
+.hover-border {
+  position: relative;
+  transition: border-color 0.3s var(--ease-coal);
+}
+
+.hover-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-fire);
+  z-index: -1;
+}
+
+.hover-border:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   📱 RESPONSIVE ANIMATIONS
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-flame-rise,
+  .animate-ember-glow,
+  .animate-smoke-rise,
+  .animate-stone-reveal,
+  .animate-fade-in-up,
+  .animate-scale-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Desactivar animaciones en móviles de baja gama */
+@media (max-width: 640px) and (max-device-memory: 4GB) {
+  .animate-ember-glow,
+  .animate-pulse-slow,
+  .animate-float {
+    animation: none !important;
+  }
+}

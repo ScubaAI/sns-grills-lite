@@ -1,0 +1,340 @@
+/* ============================================
+   SnS Grills Lite - Global Styles
+   "Cinematic Fire Experience"
+   ============================================ */
+
+/* Import Tailwind CSS 4 */
+@import "tailwindcss";
+
+/* Import our modular style system */
+@import "../styles/tokens.css";
+@import "../styles/animations.css";
+@import "../styles/utilities.css";
+
+/* ============================================
+   TAILWIND THEME - Tokens "Fuego y Tierra"
+   ============================================ */
+@theme {
+  /* 🎨 Colores - Paleta Fuego y Tierra */
+  --color-fire-orange: #E85D04;
+  --color-fire-red: #DC2F02;
+  --color-fire-yellow: #F48C06;
+  --color-flame-glow: #FFBA08;
+  
+  --color-earth-brown: #5C3D2E;
+  --color-earth-clay: #8B5A2B;
+  --color-earth-sand: #D4A574;
+  --color-earth-stone: #6B6B6B;
+  
+  --color-limestone-light: #F5F0E8;
+  --color-limestone-medium: #E8E0D5;
+  --color-limestone-dark: #C4B5A0;
+  
+  --color-charcoal-light: #404040;
+  --color-charcoal-dark: #1A1A1A;
+  --color-wood-warm: #A67B5B;
+  
+  --color-sns-blue: #0057B3;
+  --color-sns-light: #E8F0FE;
+  
+  /* Colores Funcionales */
+  --color-success: #2B7A4B;
+  --color-warning: #E8A838;
+  --color-error: #C62828;
+  --color-info: #4A7C9E;
+  --color-disabled: #BDBDBD;
+  
+  /* 🔤 Tipografía */
+  --font-oswald: "Oswald", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  
+  /* 🎬 Animaciones */
+  --animate-flame-rise: flameRise 0.6s ease-out forwards;
+  --animate-ember-glow: emberGlow 2s ease-in-out infinite;
+  --animate-smoke-rise: smokeRise 0.4s ease-in forwards;
+  --animate-smoke-fade: smokeFade 0.4s ease-out forwards;
+  --animate-stone-reveal: stoneReveal 0.5s ease-out forwards;
+  
+  /* 📏 Espaciado */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+  --spacing-8: 40px;
+  --spacing-9: 48px;
+  --spacing-10: 64px;
+  --spacing-11: 80px;
+  --spacing-12: 96px;
+  --spacing-13: 128px;
+  
+  /* 🎭 Bordes */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* 🌫️ Sombras */
+  --shadow-sm: 0 2px 8px rgba(92, 61, 46, 0.06);
+  --shadow-md: 0 4px 16px rgba(92, 61, 46, 0.08);
+  --shadow-lg: 0 8px 32px rgba(92, 61, 46, 0.12);
+  --shadow-xl: 0 16px 48px rgba(92, 61, 46, 0.16);
+  --shadow-glow: 0 0 30px rgba(232, 93, 4, 0.2);
+  --shadow-glow-strong: 0 0 50px rgba(232, 93, 4, 0.3);
+  --shadow-charcoal: 0 8px 32px rgba(26, 26, 26, 0.2);
+}
+
+/* ============================================
+   BASE STYLES - Reset y fundamentos
+   ============================================ */
+@layer base {
+  * {
+    @apply border-limestone-dark/20;
+  }
+  
+  html {
+    @apply scroll-smooth antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-limestone-light text-charcoal-light font-inter;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(232, 184, 138, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(232, 93, 4, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+  
+  /* Selección de texto con color de marca */
+  ::selection {
+    @apply bg-fire-orange/20 text-fire-red;
+  }
+  
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-limestone-medium;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-earth-clay/60 rounded-full;
+    transition: background 0.3s;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-fire-orange;
+  }
+  
+  /* Focus visible accesible */
+  :focus-visible {
+    @apply outline-none ring-2 ring-fire-orange ring-offset-2 ring-offset-limestone-light;
+    transition: box-shadow 0.2s;
+  }
+  
+  /* Tipografía base */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-oswald text-charcoal-dark tracking-tight;
+  }
+  
+  h1 { @apply text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05]; }
+  h2 { @apply text-4xl md:text-5xl font-semibold leading-[1.1]; }
+  h3 { @apply text-3xl md:text-4xl font-semibold leading-[1.2]; }
+  h4 { @apply text-2xl md:text-3xl font-medium leading-[1.3]; }
+  h5 { @apply text-xl md:text-2xl font-medium leading-[1.4]; }
+  h6 { @apply text-lg md:text-xl font-medium leading-[1.5]; }
+  
+  p {
+    @apply text-base md:text-lg leading-relaxed text-charcoal-light/90;
+  }
+  
+  a {
+    @apply transition-colors duration-300;
+  }
+  
+  /* Imágenes optimizadas */
+  img {
+    @apply max-w-full h-auto;
+  }
+}
+
+/* ============================================
+   COMPONENTES BASE - Estilos de componentes
+   ============================================ */
+@layer components {
+  /* Container principal */
+  .container-sns {
+    @apply mx-auto px-6 md:px-12 max-w-7xl;
+  }
+  
+  /* Secciones con espaciado consistente */
+  .section-sns {
+    @apply py-16 md:py-24 relative;
+  }
+  
+  /* Título de sección con acento de fuego */
+  .section-title {
+    @apply relative inline-block font-oswald font-bold text-charcoal-dark;
+  }
+  
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-3 left-0 h-1 w-20 bg-gradient-to-r from-fire-orange to-fire-yellow rounded-full;
+    box-shadow: 0 0 20px rgba(232, 93, 4, 0.4);
+  }
+  
+  /* Glassmorphism "Humo y Cristal" */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-limestone-dark/20;
+    box-shadow: 
+      0 8px 32px rgba(92, 61, 46, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Overlay cinematográfico para imágenes/videos */
+  .cinematic-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(26, 26, 26, 0.1) 0%,
+      rgba(26, 26, 26, 0.4) 50%,
+      rgba(26, 26, 26, 0.8) 100%
+    );
+  }
+  
+  /* Efecto de distorsión de calor (placeholder para WebGL) */
+  .heat-distortion {
+    position: relative;
+  }
+  
+  .heat-distortion::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(232, 93, 4, 0.08) 0%,
+      transparent 70%
+    );
+    animation: heatPulse 4s ease-in-out infinite;
+  }
+  
+  /* Loading skeleton con efecto de brasa */
+  .skeleton-ember {
+    @apply bg-limestone-medium relative overflow-hidden;
+  }
+  
+  .skeleton-ember::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(232, 93, 4, 0.15) 50%,
+      transparent 100%
+    );
+    animation: skeletonShimmer 1.8s infinite;
+  }
+}
+
+/* ============================================
+   UTILITIES - Clases de utilidad
+   ============================================ */
+@layer utilities {
+  /* Gradientes de marca */
+  .gradient-fire {
+    background: linear-gradient(135deg, var(--color-fire-orange) 0%, var(--color-fire-red) 100%);
+  }
+  
+  .gradient-ember {
+    background: linear-gradient(135deg, var(--color-fire-yellow) 0%, var(--color-fire-orange) 50%, var(--color-fire-red) 100%);
+  }
+  
+  .gradient-earth {
+    background: linear-gradient(135deg, var(--color-earth-brown) 0%, var(--color-earth-clay) 100%);
+  }
+  
+  .gradient-limestone {
+    background: linear-gradient(180deg, var(--color-limestone-light) 0%, var(--color-limestone-medium) 100%);
+  }
+  
+  /* Text gradient */
+  .text-gradient-fire {
+    background: linear-gradient(135deg, var(--color-fire-orange) 0%, var(--color-fire-red) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Efecto glow para elementos destacados */
+  .glow-fire {
+    box-shadow: 
+      0 0 20px rgba(232, 93, 4, 0.3),
+      0 0 40px rgba(232, 93, 4, 0.15);
+  }
+  
+  .glow-ember {
+    box-shadow: 
+      0 0 30px rgba(255, 186, 8, 0.4),
+      0 0 60px rgba(232, 93, 4, 0.2);
+  }
+  
+  /* Hide scrollbar pero permitir scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================
+   KEYFRAMES ESPECIALES (no animaciones)
+   ============================================ */
+@keyframes heatPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes skeletonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ============================================
+   REDUCED MOTION - Accesibilidad
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   INTEGRACIÓN VISUAL DE CAL.COM
+   ============================================ */
+.cal-embed {
+  --cal-brand: #E85D04;
+  --cal-brand-accent: #DC2F02;
+  --cal-bg-emphasis: #F5F0E8;
+  --cal-bg: #FFFFFF;
+  --cal-text-emphasis: #1A1A1A;
+  --cal-text: #404040;
+  --cal-border-emphasis: #C4B5A0;
+  --cal-border: #E8E0D5;
+  --cal-brand-color: #E85D04;
+}
