@@ -4,130 +4,179 @@ import { FlameReveal, StoneReveal } from '@/components/animations';
 import { QuoteForm } from '@/components/forms/QuoteForm';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { featuredProducts } from '@/data/products.json';
 import { Flame, Shield, Truck, Clock } from 'lucide-react';
 
 // ============================================
-//  TIPOS Y DATOS
+//  IMPORTS DE SANITY
 // ============================================
+import { getProductBySlug } from '@/sanity/lib/queries';
+import { urlFor } from '@/sanity/lib/image';
 
-interface QuotePageProps {
+// ============================================
+// 📊 METADATA DINÁMICA
+// ============================================
+export async function generateMetadata({
+  params,
+}: {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return featuredProducts.map((product) => ({
-    slug: product.slug,
-  }));
-}
-
-export async function generateMetadata({ params }: QuotePageProps): Promise<Metadata> {
+}): Promise<Metadata> {
   const { slug } = await params;
-  const product = featuredProducts.find((p) => p.slug === slug);
+  const product = await getProductBySlug(slug);
 
-  if (!product) return { title: 'Producto no encontrado' };
+  if (!product) {
+    return {
+      title: 'Producto no encontrado | SnS Grills Mérida',
+    };
+  }
 
   return {
     title: `Cotizar ${product.name} | SnS Grills Mérida`,
-    description: `Solicita una cotización personalizada para ${product.name}. Te contactaremos en menos de 24 horas.`,
+    description: `Solicita una cotización personalizada para ${product.name}. Te contactaremos en menos de 24 horas con una propuesta a tu medida.`,
+    openGraph: {
+      title: `Cotizar ${product.name}`,
+      description: product.description,
+      url: `/cotizar/${slug}`,
+    },
   };
 }
 
 // ============================================
-// 🏗️ COMPONENTE PRINCIPAL
+// 🏗️ COMPONENTE PRINCIPAL (SSR)
 // ============================================
-
-export default async function QuotePage({ params }: QuotePageProps) {
+export default async function QuotePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const product = featuredProducts.find((p) => p.slug === slug);
+
+  // 1. Fetch del producto desde Sanity (SSR en cada request)
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
+  // 2. Mapeo de datos para el formulario
+  const formProductData = {
+    name: product.name,
+    slug: product.slug.current,
+  };
+
+  // 3. Mapeo de datos para la UI (Tarjeta de producto lateral)
+  const uiProductData = {
+    name: product.name,
+    price: product.price,
+    currency: product.currency,
+    badge: product.isFeatured ? 'Destacado' : undefined,
+    image: product.images?.[0]
+      ? urlFor(product.images[0]).width(600).auto('format').url()
+      : null,
+  };
+
   return (
     <div className="min-h-screen bg-limestone-light pb-20">
       <div className="container-sns py-8 md:py-16">
         
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-sm font-inter text-earth-stone mb-8">
+        {/* ============================================
+            BREADCRUMBS
+            ============================================ */}
+        <nav className="flex items-center gap-2 text-sm font-inter text-earth-stone mb-8 flex-wrap">
           <a href="/" className="hover:text-fire-orange transition-colors">Inicio</a>
-          <span>/</span>
+          <span className="text-limestone-dark">/</span>
           <a href="/catalogo" className="hover:text-fire-orange transition-colors">Catálogo</a>
-          <span>/</span>
-          <a href={`/catalogo/${product.slug}`} className="hover:text-fire-orange transition-colors">
+          <span className="text-limestone-dark">/</span>
+          <a href={`/catalogo/${product.slug.current}`} className="hover:text-fire-orange transition-colors">
             {product.name}
           </a>
-          <span>/</span>
+          <span className="text-limestone-dark">/</span>
           <span className="text-charcoal-dark font-medium">Cotizar</span>
         </nav>
 
-        {/* Header de Página */}
+        {/* ============================================
+            HEADER DE PÁGINA
+            ============================================ */}
         <FlameReveal>
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fire-orange/10 text-fire-orange mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fire-orange/10 text-fire-orange mb-4 border border-fire-orange/20">
               <Flame size={16} />
               <span className="font-oswald text-xs font-bold uppercase tracking-widest">
                 Cotización Personalizada
               </span>
             </div>
-            <h1 className="font-oswald text-4xl md:text-5xl lg:text-6xl font-bold text-charcoal-dark mb-4">
+            <h1 className="font-oswald text-4xl md:text-5xl lg:text-6xl font-bold text-charcoal-dark mb-4 leading-tight">
               Solicita tu <span className="text-gradient-fire">Cotización</span>
             </h1>
             <p className="font-inter text-lg text-earth-stone max-w-2xl mx-auto">
-              Completa el formulario y te contactaremos en menos de 24 horas con una propuesta personalizada.
+              Completa el formulario y te contactaremos en menos de 24 horas con una propuesta personalizada para tu espacio.
             </p>
           </div>
         </FlameReveal>
 
-        {/* Grid Principal */}
+        {/* ============================================
+            GRID PRINCIPAL (2 Columnas)
+            ============================================ */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           
-          {/* Columna Izquierda: Formulario */}
+          {/* Columna Izquierda: Formulario (2/3) */}
           <div className="lg:col-span-2">
             <StoneReveal>
               <Card variant="default" padding="lg">
                 <CardContent className="p-6 md:p-10">
                   <QuoteForm 
-                    productName={product.name} 
-                    productSlug={product.slug} 
+                    productName={formProductData.name} 
+                    productSlug={formProductData.slug} 
                   />
                 </CardContent>
               </Card>
             </StoneReveal>
           </div>
 
-          {/* Columna Derecha: Info del Producto y Beneficios */}
+          {/* Columna Derecha: Info del Producto y Beneficios (1/3) */}
           <div className="space-y-6">
             
-            {/* Producto */}
+            {/* Tarjeta del Producto */}
             <FlameReveal delay={0.2}>
               <Card variant="featured" padding="lg">
                 <CardContent className="p-6">
                   <p className="font-oswald text-xs font-semibold text-fire-orange uppercase tracking-wider mb-2">
                     Producto a Cotizar
                   </p>
-                  <h2 className="font-oswald text-2xl font-bold text-charcoal-dark mb-4">
-                    {product.name}
+                  <h2 className="font-oswald text-2xl font-bold text-charcoal-dark mb-4 leading-tight">
+                    {uiProductData.name}
                   </h2>
+                  
                   <div className="flex items-baseline gap-2 mb-4">
                     <span className="font-oswald text-3xl font-bold text-fire-red">
-                      ${product.price.toLocaleString()}
+                      ${uiProductData.price.toLocaleString()}
                     </span>
                     <span className="font-inter text-sm text-earth-stone">
-                      {product.currency}
+                      {uiProductData.currency}
                     </span>
                   </div>
-                  {product.badge && (
+
+                  {uiProductData.badge && (
                     <Badge variant="featured" size="sm">
-                      {product.badge}
+                      {uiProductData.badge}
                     </Badge>
+                  )}
+
+                  {/* Imagen del producto (si existe) */}
+                  {uiProductData.image && (
+                    <div className="mt-6 aspect-square rounded-xl overflow-hidden bg-limestone-medium">
+                      <img 
+                        src={uiProductData.image} 
+                        alt={uiProductData.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
                   )}
                 </CardContent>
               </Card>
             </FlameReveal>
 
-            {/* Beneficios */}
+            {/* Beneficios de Cotizar */}
             <FlameReveal delay={0.3}>
               <Card variant="default" padding="lg">
                 <CardContent className="p-6 space-y-4">
@@ -180,7 +229,7 @@ export default async function QuotePage({ params }: QuotePageProps) {
               </Card>
             </FlameReveal>
 
-            {/* CTA WhatsApp */}
+            {/* CTA Alternativo: WhatsApp */}
             <FlameReveal delay={0.4}>
               <Card variant="default" padding="lg" className="bg-success/5 border-success/20">
                 <CardContent className="p-6 text-center">
@@ -191,7 +240,7 @@ export default async function QuotePage({ params }: QuotePageProps) {
                     Escríbenos directamente
                   </p>
                   <a
-                    href={`https://wa.me/5219991234567?text=Hola,%20me%20interesa%20${encodeURIComponent(product.name)}`}
+                    href={`https://wa.me/5219991234567?text=Hola,%20me%20interesa%20cotizar%20la%20${encodeURIComponent(uiProductData.name)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-success text-white font-oswald font-semibold text-sm uppercase tracking-wider hover:bg-success/90 transition-colors shadow-lg shadow-success/30"

@@ -1,16 +1,25 @@
 import type { Metadata } from 'next';
 import { FlameReveal, StoneReveal } from '@/components/animations';
-import { FilterBar } from '@/components/shop/FilterBar';
+import { CatalogFilters } from '@/components/shop/CatalogFilters';
 import { ProductCard } from '@/components/shop/ProductCard';
 import { EmptyState } from '@/components/shop/EmptyState';
-import { categories } from '@/data/categories.json';
-import { featuredProducts } from '@/data/products.json';
 import { Flame } from 'lucide-react';
+
+// ============================================
+//  IMPORTS DE SANITY
+// ============================================
+import { getAllProducts, getAllCategories } from '@/sanity/lib/queries';
+import { urlFor } from '@/sanity/lib/image';
+import type { Product, Category } from '@/sanity/lib/types';
+
+// ============================================
+// ⚙️ CONFIGURACIÓN ISR (Revalidación cada 1 hora)
+// ============================================
+export const revalidate = 3600;
 
 // ============================================
 // 📊 METADATA
 // ============================================
-
 export const metadata: Metadata = {
   title: 'Catálogo de Parrillas | SnS Grills Mérida',
   description:
@@ -25,7 +34,6 @@ export const metadata: Metadata = {
 // ============================================
 // 🎯 TIPOS
 // ============================================
-
 interface CatalogoPageProps {
   searchParams: Promise<{
     category?: string;
@@ -35,33 +43,42 @@ interface CatalogoPageProps {
 }
 
 // ============================================
-// 🏗️ COMPONENTE PRINCIPAL
+// ️ COMPONENTE PRINCIPAL
 // ============================================
-
 export default async function CatalogoPage({ searchParams }: CatalogoPageProps) {
-  // En Next.js 15, searchParams es una Promise
   const params = await searchParams;
   const currentCategory = params.category || 'all';
   const currentSort = params.sort || 'featured';
 
-  // ============================================
-  // 🔄 LÓGICA DE FILTRADO Y ORDENAMIENTO
-  // (Actualmente con JSON, listo para migrar a GROQ en Fase 2.5)
-  // ============================================
-  
-  let filteredProducts = [...featuredProducts];
+  // 1. Fetch de datos desde Sanity (en paralelo)
+  const [sanityProducts, sanityCategories] = await Promise.all([
+    getAllProducts(),
+    getAllCategories(),
+  ]);
+
+  // 2. Mapeo de Categorías para el FilterBar
+  // Sanity devuelve slug como objeto { current: '...' }, FilterBar espera string
+  const categoriesForFilter = sanityCategories.map((cat) => ({
+    id: cat._id,
+    name: cat.name,
+    slug: cat.slug.current,
+  }));
+
+  // 3. Lógica de Filtrado y Ordenamiento (Server-side)
+  let filteredProducts = [...sanityProducts];
 
   // Filtrar por categoría
   if (currentCategory && currentCategory !== 'all') {
-    // Normalizar slug (ej: "accesorios" -> "accesorio")
-    const normalizedCategory = currentCategory.endsWith('s') 
-      ? currentCategory.slice(0, -1) 
-      : currentCategory;
-      
-    filteredProducts = filteredProducts.filter(
-      (p) => p.category.toLowerCase().includes(normalizedCategory) || 
-             p.category.toLowerCase() === normalizedCategory
+    // Buscamos la categoría en Sanity para obtener su _id
+    const selectedCategory = sanityCategories.find(
+      (c) => c.slug.current === currentCategory
     );
+    
+    if (selectedCategory) {
+      filteredProducts = filteredProducts.filter(
+        (p) => p.category?._id === selectedCategory._id
+      );
+    }
   }
 
   // Ordenar
@@ -77,9 +94,33 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
       break;
     case 'featured':
     default:
-      filteredProducts.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
+      // Primero destacados, luego por fecha de creación
+      filteredProducts.sort((a, b) => {
+        if (a.isFeatured === b.isFeatured) {
+          return new Date(b._createdAt).getTime() - new Date(a._createdAt).getTime();
+        }
+        return a.isFeatured ? -1 : 1;
+      });
       break;
   }
+
+  // 4. Mapeo de Productos para ProductCard
+  // Convertimos las imágenes de Sanity a URLs optimizadas para next/image
+  const productsForUI = filteredProducts.map((product) => ({
+    id: product._id,
+    name: product.name,
+    slug: product.slug.current,
+    price: product.price,
+    currency: product.currency,
+    // Usamos la primera imagen, optimizada a 800px de ancho
+    image: product.images && product.images.length > 0 
+      ? urlFor(product.images[0]).width(800).auto('format').url() 
+      : '/images/placeholder-product.jpg', // Fallback
+    category: product.category?.name || 'General',
+    isFeatured: product.isFeatured,
+    rating: 5, // Sanity no tiene rating aún, default a 5
+    badge: product.isFeatured ? 'Destacado' : undefined,
+  }));
 
   return (
     <div className="space-y-8">
@@ -122,36 +163,24 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
       {/* ============================================
           FILTROS
           ============================================ */}
-      <FilterBar categories={categories} />
+      <CatalogFilters categories={categoriesForFilter} />
 
       {/* ============================================
           GRID DE PRODUCTOS
           ============================================ */}
       <div className="min-h-[600px]">
-        {filteredProducts.length > 0 ? (
+        {productsForUI.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
-            {filteredProducts.map((product, index) => (
+            {productsForUI.map((product, index) => (
               <StoneReveal key={product.id} delay={index * 0.05} disableOnMobile={false}>
-                <ProductCard
-                  id={product.id}
-                  name={product.name}
-                  slug={product.slug}
-                  price={product.price}
-                  currency={product.currency}
-                  image={product.image}
-                  category={product.category}
-                  isFeatured={product.isFeatured}
-                  rating={product.rating}
-                  badge={product.badge}
-                />
+                <ProductCard {...product} />
               </StoneReveal>
             ))}
           </div>
         ) : (
           <EmptyState 
-            onClearFilters={() => {
-              // Esto se maneja en el cliente, pero podemos pasar un href
-            }} 
+            title="No encontramos parrillas con esos filtros"
+            description="Intenta cambiar la categoría o limpiar los filtros para ver más opciones."
           />
         )}
       </div>
@@ -159,7 +188,7 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
       {/* ============================================
           FOOTER DEL CATÁLOGO (CTA)
           ============================================ */}
-      {filteredProducts.length > 0 && (
+      {productsForUI.length > 0 && (
         <div className="mt-16 py-12 text-center border-t border-limestone-dark/20">
           <p className="font-inter text-earth-stone mb-4">
             ¿No encuentras lo que buscas? Te ayudamos a elegir la parrilla perfecta.

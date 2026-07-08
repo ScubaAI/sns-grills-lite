@@ -6,6 +6,7 @@ import testimonial from './documents/testimonial';
 import grillmaster from './documents/grillmaster';
 import faq from './documents/faq';
 import siteSettings from './documents/siteSettings';
+import event from './documents/event'; // 🆕 NUEVO
 
 // Objects
 import seo from './objects/seo';
@@ -23,6 +24,7 @@ export const schemaTypes = [
   grillmaster,
   faq,
   siteSettings,
+  event, // 🆕 NUEVO
   
   // Objects
   seo,

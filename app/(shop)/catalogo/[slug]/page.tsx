@@ -1,46 +1,77 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { FlameReveal } from '@/components/animations';
 import { ProductGallery } from '@/components/shop/ProductGallery';
 import { ProductInfo } from '@/components/shop/ProductInfo';
 import { ProductDetails } from '@/components/shop/ProductDetails';
 import { RelatedProducts } from '@/components/shop/RelatedProducts';
-import { featuredProducts } from '@/data/products.json';
-import { FlameReveal } from '@/components/animations';
+import { Flame } from 'lucide-react';
 
 // ============================================
-//  TIPOS Y DATOS (Mock para Fase 1, Sanity en Fase 2.5)
+//  IMPORTS DE SANITY
 // ============================================
+import {
+  getProductBySlug,
+  getAllProductSlugs,
+  getFeaturedProducts,
+} from '@/sanity/lib/queries';
+import { urlFor } from '@/sanity/lib/image';
+import type { Product } from '@/sanity/lib/types';
 
-interface ProductPageProps {
-  params: Promise<{ slug: string }>;
-}
+// ============================================
+// ⚙️ CONFIGURACIÓN ISR (Revalidación bajo demanda vía webhook)
+// ============================================
+export const revalidate = 3600; // Fallback: 1 hora
 
-// En Fase 2.5, esto vendrá de Sanity:
-// export async function generateStaticParams() {
-//   const products = await client.fetch('*[_type == "product"] { slug }');
-//   return products.map((p) => ({ slug: p.slug.current }));
-// }
-
+// ============================================
+// 🎯 GENERATE STATIC PARAMS (SSG para todos los productos)
+// ============================================
 export async function generateStaticParams() {
-  return featuredProducts.map((product) => ({
-    slug: product.slug,
-  }));
+  try {
+    const slugs = await getAllProductSlugs();
+    return slugs.map((slug) => ({ slug }));
+  } catch (error) {
+    console.error('Error fetching product slugs for SSG:', error);
+    return [];
+  }
 }
 
-export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+// ============================================
+// 📊 METADATA DINÁMICA
+// ============================================
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const product = featuredProducts.find((p) => p.slug === slug);
+  const product = await getProductBySlug(slug);
 
-  if (!product) return { title: 'Producto no encontrado' };
+  if (!product) {
+    return {
+      title: 'Producto no encontrado | SnS Grills Mérida',
+    };
+  }
+
+  const ogImage = product.images?.[0]
+    ? urlFor(product.images[0]).width(1200).height(630).auto('format').url()
+    : undefined;
 
   return {
     title: `${product.name} | SnS Grills Mérida`,
-    description: `Compra ${product.name}. ${product.category} premium con garantía oficial Slow 'N Sear. Aparta con Bitcoin.`,
+    description: product.description,
     openGraph: {
       title: product.name,
       description: product.description,
-      images: [product.image],
+      images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : [],
       type: 'product',
+      url: `/catalogo/${slug}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: product.name,
+      description: product.description,
+      images: ogImage ? [ogImage] : [],
     },
   };
 }
@@ -48,37 +79,103 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 // ============================================
 // 🏗️ COMPONENTE PRINCIPAL
 // ============================================
-
-export default async function ProductPage({ params }: ProductPageProps) {
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  
-  // Buscar producto (en Fase 2.5: await getProductBySlug(slug))
-  const product = featuredProducts.find((p) => p.slug === slug);
+
+  // 1. Fetch del producto
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
-  // Productos relacionados (misma categoría)
-  const relatedProducts = featuredProducts
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
+  // 2. Fetch de productos relacionados (del mismo tipo, excluyendo el actual)
+  // Usamos featuredProducts como fallback si no hay relatedProducts en Sanity
+  const allFeatured = await getFeaturedProducts();
+  const relatedProducts = product.relatedProducts?.length
+    ? product.relatedProducts
+    : allFeatured.filter((p) => p._id !== product._id).slice(0, 3);
+
+  // 3. Mapeo de imágenes para ProductGallery
+  const galleryImages = (product.images || []).map((img) =>
+    urlFor(img).width(1200).auto('format').url()
+  );
+
+  // 4. Mapeo de especificaciones para ProductDetails
+  const specs = (product.specs || []).map((spec) => ({
+    label: spec.label,
+    value: spec.value,
+  }));
+
+  // 5. Mapeo de productos relacionados para UI
+  const relatedProductsForUI = relatedProducts.map((p) => ({
+    id: p._id,
+    name: p.name,
+    slug: p.slug.current,
+    price: p.price,
+    currency: p.currency,
+    image: p.images?.[0]
+      ? urlFor(p.images[0]).width(800).auto('format').url()
+      : '/images/placeholder-product.jpg',
+    category: p.category?.name || 'General',
+    isFeatured: p.isFeatured,
+    rating: 5,
+    badge: p.isFeatured ? 'Destacado' : undefined,
+  }));
+
+  // 6. Datos para ProductInfo
+  const productForInfo = {
+    id: product._id,
+    name: product.name,
+    slug: product.slug.current,
+    price: product.price,
+    currency: product.currency,
+    category: product.category?.name || 'General',
+    rating: 5,
+    badge: product.isFeatured ? 'Destacado' : undefined,
+    description: product.description,
+  };
+
+  // 7. Datos para ProductDetails (tabs)
+  const productForDetails = {
+    description: product.description,
+    specs,
+  };
 
   return (
     <div className="min-h-screen bg-limestone-light pb-20">
       <div className="container-sns py-8 md:py-16">
         
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-sm font-inter text-earth-stone mb-8">
-          <a href="/" className="hover:text-fire-orange transition-colors">Inicio</a>
-          <span>/</span>
-          <a href="/catalogo" className="hover:text-fire-orange transition-colors">Catálogo</a>
-          <span>/</span>
-          <a href={`/catalogo?category=${product.category.toLowerCase()}`} className="hover:text-fire-orange transition-colors">
-            {product.category}
+        {/* ============================================
+            BREADCRUMBS
+            ============================================ */}
+        <nav className="flex items-center gap-2 text-sm font-inter text-earth-stone mb-8 flex-wrap">
+          <a href="/" className="hover:text-fire-orange transition-colors">
+            Inicio
           </a>
-          <span>/</span>
-          <span className="text-charcoal-dark font-medium truncate">{product.name}</span>
+          <span className="text-limestone-dark">/</span>
+          <a href="/catalogo" className="hover:text-fire-orange transition-colors">
+            Catálogo
+          </a>
+          {product.category?.name && (
+            <>
+              <span className="text-limestone-dark">/</span>
+              <a
+                href={`/catalogo?category=${product.category.slug.current}`}
+                className="hover:text-fire-orange transition-colors"
+              >
+                {product.category.name}
+              </a>
+            </>
+          )}
+          <span className="text-limestone-dark">/</span>
+          <span className="text-charcoal-dark font-medium truncate">
+            {product.name}
+          </span>
         </nav>
 
         {/* ============================================
@@ -89,14 +186,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {/* Columna Izquierda: Galería */}
           <FlameReveal>
             <ProductGallery 
-              images={[product.image, product.image, product.image]} // Mock: usar array real en Sanity
+              images={galleryImages}
               productName={product.name}
             />
           </FlameReveal>
 
           {/* Columna Derecha: Información y Acciones */}
           <FlameReveal delay={0.2}>
-            <ProductInfo product={product} />
+            <ProductInfo product={productForInfo} />
           </FlameReveal>
         </div>
 
@@ -104,15 +201,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
             SECCIÓN INFERIOR: DETALLES (TABS)
             ============================================ */}
         <FlameReveal delay={0.4}>
-          <ProductDetails product={product} />
+          <ProductDetails product={productForDetails} />
         </FlameReveal>
 
         {/* ============================================
             PRODUCTOS RELACIONADOS
             ============================================ */}
-        {relatedProducts.length > 0 && (
+        {relatedProductsForUI.length > 0 && (
           <div className="mt-20 pt-16 border-t border-limestone-dark/20">
-            <RelatedProducts products={relatedProducts} />
+            <RelatedProducts products={relatedProductsForUI} />
           </div>
         )}
       </div>
