@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Oswald, Inter, Playfair_Display } from 'next/font/google';
 import { Providers } from './providers';
+import { VirtualAssistant } from '@/components/shared/VirtualAssistant';
+import { VirtualAssistantButton } from '@/components/shared/VirtualAssistantButton';
 import './globals.css';
 
 // ============================================
@@ -225,6 +227,10 @@ export default function RootLayout({
           <main id="main-content" className="relative">
             {children}
           </main>
+
+          {/* Sir-Loin AI Assistant */}
+          <VirtualAssistant />
+          <VirtualAssistantButton />
         </Providers>
       </body>
     </html>

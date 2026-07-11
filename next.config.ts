@@ -62,15 +62,8 @@ const nextConfig: NextConfig = {
     ];
   },
   
-  // Configuración de rewrites (opcional para APIs externas)
-  async rewrites() {
-    return [
-      {
-        source: '/api/btcpay/:path*',
-        destination: 'https://tu-btcpay-server.com/api/:path*',
-      },
-    ];
-  },
+  // ❌ ELIMINADO: rewrites() ya no es necesario
+  // Nuestras API routes manejan las llamadas a BTCPay directamente
   
   // Configuración de experimental features
   experimental: {

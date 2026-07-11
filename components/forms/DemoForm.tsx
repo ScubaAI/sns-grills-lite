@@ -62,9 +62,34 @@ export function DemoForm() {
       // Escuchar eventos de Cal.com
       (window as any).Cal('on', {
         action: 'bookingSuccessful',
-        callback: (event: any) => {
+        callback: async (event: any) => {
           console.log('Booking successful:', event);
-          // Aquí puedes agregar analytics o notificaciones
+
+          // Capturar lead en BD
+          try {
+            const booking = event?.data || {};
+            const attendee = booking.attendees?.[0] || {};
+
+            await fetch('/api/leads', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: attendee.name || '',
+                email: attendee.email || '',
+                phone: attendee.phone || null,
+                source: 'demo',
+                message: `Demo solicitada para: ${booking.startTime || 'Flexible'}`,
+                metadata: {
+                  preferredDate: booking.startTime || null,
+                  grillType: booking.responses?.['grill-type'] || null,
+                },
+              }),
+            });
+          } catch (error) {
+            console.error('Error al guardar lead de demo:', error);
+          }
+
+          // Analytics
           if (typeof window !== 'undefined' && (window as any).gtag) {
             (window as any).gtag('event', 'demo_scheduled', {
               event_category: 'conversion',

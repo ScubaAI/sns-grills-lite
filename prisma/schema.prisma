@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL")
+}
+
+model Customer {
+  id             String   @id @default(cuid())
+  phone          String?  @unique 
+  name           String?
+  preferredFuel  String?  @default("Sin definir") // "Gas", "Leña", "Carbón", "Pellet"
+  grillSize      String?  @default("Sin definir") // "Familiar", "Master", "Patrimonio"
+  budgetReframed Boolean  @default(false)         // ¿Ya superamos la objeción de precio?
+  vibe           String?  @default("Neutral")     // "Curioso", "Escéptico", "Listo", "VIP"
+  chats          Chat[]
+  leads          Lead[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Chat {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  role       String   // "user", "assistant", "system"
+  content    String
+  metadata   Json?    // { productsShown: [], linksSent: [], actionTriggered: "" }
+  timestamp  DateTime @default(now())
+  
+  @@index([customerId])
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+
+  // Datos de contacto
+  name        String
+  email       String
+  phone       String?
+
+  // Contexto del lead
+  source      String   @default("web") // "quote", "demo", "chat", "pos"
+  productSlug String?  // Si viene de /cotizar/:slug
+  message     String?  // Mensaje adicional o notas
+
+  // Estado del lead
+  status      String   @default("new") // "new", "contacted", "qualified", "won", "lost"
+  priority    String   @default("medium") // "low", "medium", "high", "urgent"
+
+  // Metadata rica
+  metadata    Json?    // { budget: "15000-30000", fuel: "carbon", guests: "10-20" }
+
+  // Relaciones
+  customerId  String?
+  customer    Customer? @relation(fields: [customerId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@index([source])
+  @@index([createdAt])
+}

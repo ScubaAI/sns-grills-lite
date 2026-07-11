@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://snsgrillsmerida.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'snsgrills.aceptabitcoin.org';
 
   return {
     name: 'SnS Grills Mérida - Arquitectos del Fuego',

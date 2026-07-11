@@ -56,10 +56,17 @@ export function QuoteForm({ productName, productSlug }: QuoteFormProps) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...data,
-          productSlug,
-          productName,
-          source: 'quote-form',
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          source: 'quote',
+          productSlug: productSlug,
+          message: data.message,
+          metadata: {
+            productName,
+            budget: data.budget,
+            usage: data.usage,
+          },
         }),
       });
 
