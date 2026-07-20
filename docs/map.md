@@ -1,6 +1,6 @@
 # Mapa maestro — SnS Grills Mérida
-> Última actualización: **2026-07-07**  
-> Stack: Next.js 15 · React 19 · TypeScript 6 · Tailwind 4 · Sanity · BTCPay · GSAP
+> Última actualización: **2026-07-19**  
+> Stack: Next.js 15 · React 19 · TypeScript 6 · Tailwind 4 · Sanity · BTCPay · GSAP · Prisma · Postgres
 
 ---
 
@@ -39,13 +39,13 @@ sns-grills-lite/
 │   │   ├── asesoria/
 │   │   │   └── page.tsx          # /asesoria [IMPLEMENTADO ~18 KB]
 │   │   ├── blog/
-│   │   │   ├── page.tsx          # /blog [STUB]
+│   │   │   ├── page.tsx          # /blog [IMPLEMENTADO ~7 KB]
 │   │   │   └── [slug]/
-│   │   │       └── page.tsx      # /blog/:slug [STUB]
+│   │   │       └── page.tsx      # /blog/:slug [IMPLEMENTADO ~9 KB]
 │   │   ├── eventos/
-│   │   │   └── page.tsx          # /eventos [STUB]
+│   │   │   └── page.tsx          # /eventos [IMPLEMENTADO ~11 KB]
 │   │   └── nosotros/
-│   │       └── page.tsx          # /nosotros [STUB]
+│   │       └── page.tsx          # /nosotros [IMPLEMENTADO ~12 KB]
 │   │
 │   ├── (shop)/                   # Route group — layout de tienda
 │   │   ├── layout.tsx            # HeaderShop + StickyBottomNav
@@ -67,22 +67,22 @@ sns-grills-lite/
 │   │
 │   ├── api/                      # API Routes (Route Handlers)
 │   │   ├── btcpay/
-│   │   │   ├── invoice/route.ts  # POST /api/btcpay/invoice [STUB]
-│   │   │   ├── pos/route.ts      # POST /api/btcpay/pos [STUB]
-│   │   │   └── webhook/route.ts  # POST /api/btcpay/webhook [STUB]
+│   │   │   ├── invoice/route.ts  # POST /api/btcpay/invoice [IMPLEMENTADO]
+│   │   │   ├── pos/route.ts      # POST /api/btcpay/pos [IMPLEMENTADO]
+│   │   │   └── webhook/route.ts  # POST /api/btcpay/webhook [IMPLEMENTADO]
 │   │   ├── chat/
-│   │   │   └── route.ts          # POST /api/chat [STUB]
+│   │   │   └── route.ts          # POST /api/chat [IMPLEMENTADO — Groq + Prisma DB]
 │   │   ├── leads/
-│   │   │   └── route.ts          # POST /api/leads [IMPLEMENTADO — validación Zod]
+│   │   │   └── route.ts          # POST /api/leads [IMPLEMENTADO — validación Zod + Prisma DB + Telegram]
 │   │   ├── sanity/
 │   │   │   ├── draft-mode/
-│   │   │   │   ├── route.ts      # GET /api/sanity/draft-mode [STUB]
+│   │   │   │   ├── route.ts      # GET/POST /api/sanity/draft-mode [IMPLEMENTADO]
 │   │   │   │   └── enable/
-│   │   │   │       └── route.ts  # GET /api/sanity/draft-mode/enable [IMPL]
+│   │   │   │       └── route.ts  # GET /api/sanity/draft-mode/enable [IMPLEMENTADO]
 │   │   │   └── revalidate/
 │   │   │       └── route.ts      # POST /api/sanity/revalidate [IMPLEMENTADO ~8 KB]
 │   │   └── telegram/
-│   │       └── route.ts          # POST /api/telegram [STUB]
+│   │       └── route.ts          # POST /api/telegram [IMPLEMENTADO — auth token check, logic pending]
 │   │
 │   └── studio/
 │       └── [[...tool]]/
@@ -121,14 +121,14 @@ sns-grills-lite/
 │   │   ├── Footer.tsx            # Footer global (~20 KB — Rico en contenido)
 │   │   ├── Header.tsx            # Header marketing (~5 KB)
 │   │   ├── HeaderShop.tsx        # Header tienda (~7 KB)
-│   │   ├── MobileFilterSheet.tsx # Sheet de filtros móvil [STUB]
-│   │   ├── MobileMenu.tsx        # Menú hamburguesa móvil [STUB]
+│   │   ├── MobileFilterSheet.tsx # Sheet de filtros móvil (~15 KB) [IMPLEMENTADO]
+│   │   ├── MobileMenu.tsx        # Menú hamburguesa móvil (~6.5 KB) [IMPLEMENTADO]
 │   │   ├── StickyBottomNav.tsx   # Navegación sticky inferior (~2 KB)
 │   │   └── WhatsAppFloat.tsx     # Botón flotante WhatsApp (~3 KB)
 │   │
 │   ├── payment/                  # Flujo de pago Bitcoin
 │   │   ├── BTCPayButton.tsx      # Botón de pago BTCPay [STUB]
-│   │   ├── BTCPayPOS.tsx         # Punto de venta BTCPay (~19 KB) [IMPL]
+│   │   ├── BTCPayPOS.tsx         # Punto de venta BTCPay (~19 KB) [IMPLEMENTADO]
 │   │   ├── EmberQR.tsx           # QR animado (~3 KB)
 │   │   ├── ErrorState.tsx        # Estado error de pago (~6 KB)
 │   │   ├── PaymentModal.tsx      # Modal de pago (~1 KB)
@@ -140,26 +140,26 @@ sns-grills-lite/
 │   │   └── index.ts              # Re-exports de payment
 │   │
 │   ├── sanity/
-│   │   ├── PortableTextRenderer.tsx # Renderer de Portable Text [STUB]
-│   │   └── SanityImage.tsx          # Wrapper next/image + Sanity [STUB]
+│   │   ├── PortableTextRenderer.tsx # Renderer de Portable Text (~7 KB) [IMPLEMENTADO]
+│   │   └── SanityImage.tsx          # Wrapper next/image + Sanity (~2 KB) [IMPLEMENTADO]
 │   │
 │   ├── shared/                   # Componentes reutilizables transversales
 │   │   ├── Breadcrumbs.tsx       # Migas de pan [STUB]
 │   │   ├── InterestModal.tsx     # Modal captura de interés [STUB]
 │   │   ├── InterestModalTrigger.tsx [STUB]
 │   │   ├── LoadingSpinner.tsx    # Spinner de carga [STUB]
-│   │   ├── VirtualAssistant.tsx  # Chat asistente virtual [STUB]
-│   │   └── VirtualAssistantButton.tsx [STUB]
+│   │   ├── VirtualAssistant.tsx  # Chat asistente virtual (~9.8 KB) [IMPLEMENTADO]
+│   │   └── VirtualAssistantButton.tsx (~1.7 KB) [IMPLEMENTADO]
 │   │
 │   ├── shop/                     # Componentes de la tienda
 │   │   ├── EmptyState.tsx        # Estado vacío del catálogo (~1.4 KB)
-│   │   ├── FilterBar.tsx         # Barra de filtros (~7 KB) [IMPL]
-│   │   ├── ProductCard.tsx       # Tarjeta de producto (~5 KB) [IMPL]
+│   │   ├── FilterBar.tsx         # Barra de filtros (~7 KB) [IMPLEMENTADO]
+│   │   ├── ProductCard.tsx       # Tarjeta de producto (~5 KB) [IMPLEMENTADO]
 │   │   ├── ProductCardList.tsx   # Lista de productos [STUB]
-│   │   ├── ProductDetails.tsx    # Detalle de producto (~5 KB) [IMPL]
+│   │   ├── ProductDetails.tsx    # Detalle de producto (~5 KB) [IMPLEMENTADO]
 │   │   ├── ProductFilters.tsx    # Filtros avanzados [STUB]
-│   │   ├── ProductGallery.tsx    # Galería de imágenes (~2.5 KB) [IMPL]
-│   │   ├── ProductInfo.tsx       # Info/precio del producto (~6 KB) [IMPL]
+│   │   ├── ProductGallery.tsx    # Galería de imágenes (~2.5 KB) [IMPLEMENTADO]
+│   │   ├── ProductInfo.tsx       # Info/precio del producto (~6 KB) [IMPLEMENTADO]
 │   │   ├── ProductSpecs.tsx      # Especificaciones técnicas [STUB]
 │   │   ├── QuickViewModal.tsx    # Modal vista rápida [STUB]
 │   │   └── RelatedProducts.tsx   # Productos relacionados (~0.9 KB)
@@ -206,15 +206,15 @@ sns-grills-lite/
 ├── lib/                          # Lógica de negocio / utilidades
 │   ├── ai/
 │   │   ├── context-loader.ts     # Cargador de contexto para IA [STUB]
-│   │   ├── groq.ts               # Cliente Groq SDK [STUB]
+│   │   ├── groq.ts               # Cliente Groq SDK [IMPLEMENTADO]
 │   │   └── prompts/
-│   │       └── bbq-expert.ts     # Prompt sistema BBQ expert [STUB]
+│   │       └── bbq-expert.ts     # Prompt sistema BBQ expert [IMPLEMENTADO]
 │   ├── btcpay/
-│   │   ├── client.ts             # Cliente BTCPay [STUB]
-│   │   ├── invoice.ts            # Lógica de facturas [STUB]
-│   │   ├── types.ts              # Tipos BTCPay [STUB]
-│   │   ├── utils.ts              # Utilidades BTCPay [STUB]
-│   │   └── webhook-handler.ts    # Handler de webhooks [STUB]
+│   │   ├── client.ts             # Cliente BTCPay [IMPLEMENTADO]
+│   │   ├── invoice.ts            # Lógica de facturas [IMPLEMENTADO]
+│   │   ├── types.ts              # Tipos BTCPay [IMPLEMENTADO]
+│   │   ├── utils.ts              # Utilidades BTCPay [IMPLEMENTADO]
+│   │   └── webhook-handler.ts    # Handler de webhooks [IMPLEMENTADO]
 │   ├── constants/
 │   │   ├── categories.ts         # Constantes de categorías
 │   │   ├── navigation.ts         # Items de navegación
@@ -223,10 +223,11 @@ sns-grills-lite/
 │   │   └── site.ts               # Configuración del sitio
 │   ├── hooks/
 │   │   ├── useCart.ts            # Hook carrito [STUB]
-│   │   ├── useGSAP.ts            # Hook GSAP (~2.4 KB) [IMPL]
+│   │   ├── useGSAP.ts            # Hook GSAP (~2.4 KB) [IMPLEMENTADO]
 │   │   ├── useLeads.ts           # Hook leads [STUB]
 │   │   ├── useMediaQuery.ts      # Hook media queries [STUB]
-│   │   ├── useProductFilters.ts  # Hook filtros de producto [STUB]
+│   │   ├── useMobileMenu.ts      # Hook menú móvil (~366 B) [IMPLEMENTADO]
+│   │   ├── useProductFilters.ts  # Hook filtros de producto (~4.6 KB) [IMPLEMENTADO]
 │   │   └── useToast.ts           # Hook sistema de toasts [STUB]
 │   ├── sanity/
 │   │   ├── client.ts             # Cliente Sanity (Next.js) [STUB]
@@ -245,12 +246,15 @@ sns-grills-lite/
 │   │   └── product.ts            # Tipo Product
 │   └── utils/
 │       ├── calendar.ts           # Utilidades calendario
-│       ├── cn.ts                 # clsx + tailwind-merge [IMPL ~279 B]
+│       ├── cn.ts                 # clsx + tailwind-merge [IMPLEMENTADO]
 │       ├── constants.ts          # Constantes generales
 │       ├── format.ts             # Formateadores
-│       ├── telegram.ts           # Notificaciones Telegram
-│       ├── validation.ts         # Esquemas Zod (~2 KB) [IMPL]
-│       └── whatsapp.ts           # Links WhatsApp (~1.3 KB) [IMPL]
+│       ├── telegram.ts           # Notificaciones Telegram [IMPLEMENTADO]
+│       ├── validation.ts         # Esquemas Zod (~2 KB) [IMPLEMENTADO]
+│       └── whatsapp.ts           # Links WhatsApp (~1.3 KB) [IMPLEMENTADO]
+│
+├── prisma/                       # Capa de base de datos
+│   └── schema.prisma             # Modelos de base de datos (Customer, Chat, Lead) [IMPLEMENTADO]
 │
 ├── public/                       # Assets estáticos
 │   └── (vacío / imágenes pendientes de agregar)
@@ -262,8 +266,8 @@ sns-grills-lite/
 │   ├── desk/
 │   │   └── structure.ts          # Estructura de escritorio (~1.5 KB)
 │   ├── lib/
-│   │   ├── client.ts             # Cliente Sanity (~1 KB) [IMPL]
-│   │   ├── image.ts              # urlFor helper (~583 B) [IMPL]
+│   │   ├── client.ts             # Cliente Sanity (~1 KB) [IMPLEMENTADO]
+│   │   ├── image.ts              # urlFor helper (~583 B) [IMPLEMENTADO]
 │   │   ├── queries/              # Queries GROQ completas
 │   │   │   ├── blog.ts           # (~5.8 KB)
 │   │   │   ├── categories.ts     # (~1.3 KB)
@@ -273,7 +277,7 @@ sns-grills-lite/
 │   │   │   ├── siteSettings.ts   # (~837 B)
 │   │   │   └── testimonials.ts   # (~1.2 KB)
 │   │   └── types/
-│   │       └── index.ts          # Tipos inferidos (~4.8 KB) [IMPL]
+│   │       └── index.ts          # Tipos inferidos (~4.8 KB) [IMPLEMENTADO]
 │   ├── plugins/
 │   │   └── preview-url/
 │   │       └── index.ts          # Plugin preview URL [STUB]
@@ -282,14 +286,14 @@ sns-grills-lite/
 │       ├── schema.ts             # Schema principal [STUB]
 │       ├── documents/            # Tipos de documentos Sanity
 │       │   ├── accessory.ts      # [STUB]
-│       │   ├── blogPost.ts       # (~2.8 KB) [IMPL]
-│       │   ├── category.ts       # (~1.4 KB) [IMPL]
-│       │   ├── event.ts          # (~5.8 KB) [IMPL] ← nuevo vs map anterior
-│       │   ├── faq.ts            # (~1.4 KB) [IMPL]
-│       │   ├── grillmaster.ts    # (~1.4 KB) [IMPL]
-│       │   ├── product.ts        # (~3.4 KB) [IMPL]
-│       │   ├── siteSettings.ts   # (~2.4 KB) [IMPL]
-│       │   └── testimonial.ts    # (~1.4 KB) [IMPL]
+│       │   ├── blogPost.ts       # (~2.8 KB) [IMPLEMENTADO]
+│       │   ├── category.ts       # (~1.4 KB) [IMPLEMENTADO]
+│       │   ├── event.ts          # (~5.8 KB) [IMPLEMENTADO]
+│       │   ├── faq.ts            # (~1.4 KB) [IMPLEMENTADO]
+│       │   ├── grillmaster.ts    # (~1.4 KB) [IMPLEMENTADO]
+│       │   ├── product.ts        # (~3.4 KB) [IMPLEMENTADO]
+│       │   ├── siteSettings.ts   # (~2.4 KB) [IMPLEMENTADO]
+│       │   └── testimonial.ts    # (~1.4 KB) [IMPLEMENTADO]
 │       └── objects/              # Tipos de objetos embebidos
 │           ├── ctaBlock.ts       # (~1.1 KB)
 │           ├── portableText.ts   # [STUB]
@@ -316,10 +320,10 @@ sns-grills-lite/
 |-----|---------|--------|-------------|
 | `/` | `(marketing)/page.tsx` | ✅ Implementado | Homepage — Hero, CategoryRail, FeaturedProducts, Testimonials, EventsSection, CTA |
 | `/asesoria` | `(marketing)/asesoria/page.tsx` | ✅ Implementado | Página de asesoría personalizada |
-| `/blog` | `(marketing)/blog/page.tsx` | 🔲 Stub | Listado del blog |
-| `/blog/:slug` | `(marketing)/blog/[slug]/page.tsx` | 🔲 Stub | Artículo de blog individual |
-| `/eventos` | `(marketing)/eventos/page.tsx` | 🔲 Stub | Listado de eventos y talleres |
-| `/nosotros` | `(marketing)/nosotros/page.tsx` | 🔲 Stub | Página Nosotros / Equipo |
+| `/blog` | `(marketing)/blog/page.tsx` | ✅ Implementado | Listado del blog con carga de Sanity e ISR |
+| `/blog/:slug` | `(marketing)/blog/[slug]/page.tsx` | ✅ Implementado | Artículo de blog individual con PortableText e imágenes |
+| `/eventos` | `(marketing)/eventos/page.tsx` | ✅ Implementado | Listado de eventos y talleres (pasados y futuros) |
+| `/nosotros` | `(marketing)/nosotros/page.tsx` | ✅ Implementado | Página Nosotros / Equipo, cargando Grillmasters de Sanity |
 
 ### Páginas de tienda (`app/(shop)/`)
 
@@ -349,16 +353,18 @@ sns-grills-lite/
 
 | Endpoint | Método | Estado | Descripción |
 |----------|--------|--------|-------------|
-| `POST /api/btcpay/invoice` | POST | 🔲 Stub | Crear factura BTCPay |
-| `POST /api/btcpay/pos` | POST | 🔲 Stub | Crear pago POS BTCPay |
-| `POST /api/btcpay/webhook` | POST | 🔲 Stub | Recibir notificaciones BTCPay |
-| `POST /api/chat` | POST | 🔲 Stub | Chat con asistente IA (Groq) |
-| `POST /api/leads` | POST | ✅ Implementado | Guardar lead con validación Zod (DB pendiente en Fase 4) |
-| `GET /api/sanity/draft-mode` | GET | 🔲 Stub | Estado de draft mode |
-| `GET /api/sanity/draft-mode/enable` | GET | ✅ Implementado | Activar draft mode de Sanity |
-| `POST /api/sanity/revalidate` | POST | ✅ Implementado | Webhook ISR — revalida rutas por tipo de documento |
+| `POST /api/btcpay/invoice` | POST | ✅ Implementado | Crear factura BTCPay con validación Zod |
+| `POST /api/btcpay/pos` | POST | ✅ Implementado | Crear pago POS BTCPay |
+| `POST /api/btcpay/webhook` | POST | ✅ Implementado | Recibir y validar firmas HMAC de webhooks BTCPay |
+| `POST /api/chat` | POST | ✅ Implementado | Chat con asistente Sir-Loin (Groq + Llama 3) y guardado en base de datos |
+| `POST /api/leads` | POST | ✅ Implementado | Guardar lead con Zod, persistencia en Prisma y alertas por Telegram |
+| `GET /api/leads` | GET | ✅ Implementado | Endpoint interno para listar leads guardados |
+| `GET /api/sanity/draft-mode` | GET | ✅ Implementado | Consultar estado actual de draft mode |
+| `POST /api/sanity/draft-mode` | POST | ✅ Implementado | Activar/desactivar draft mode con autenticación timing-safe |
+| `GET /api/sanity/draft-mode/enable` | GET | ✅ Implementado | Activar draft mode desde Sanity Studio con redirección segura |
+| `POST /api/sanity/revalidate` | POST | ✅ Implementado | Webhook ISR — revalida rutas por tipo de documento con firma de seguridad |
 | `GET /api/sanity/revalidate` | GET | ✅ Dev only | Endpoint de prueba del webhook (bloqueado en prod) |
-| `POST /api/telegram` | POST | 🔲 Stub | Enviar notificación Telegram |
+| `POST /api/telegram` | POST | ⚠️ En desarrollo | Webhook de Telegram con autenticación Bearer y verificación timing-safe |
 
 ---
 
@@ -419,6 +425,17 @@ sns-grills-lite/
 
 ## 6. Log de actualizaciones
 
+### 2026-07-19
+- ✅ **Implementación del Blog** (`/blog` y `/blog/:slug`) con layouts dinámicos, consumo desde Sanity CMS, renderizador de PortableText (`PortableTextRenderer`) e imágenes (`SanityImage`).
+- ✅ **Implementación de Eventos** (`/eventos`) con soporte para listar talleres futuros y pasados obtenidos directamente desde el CMS.
+- ✅ **Implementación de la sección Nosotros** (`/nosotros`) y del equipo de grillmasters cargados de forma dinámica.
+- ✅ **Integración de BTCPay Completa**: Implementados los endpoints `/api/btcpay/invoice`, `/api/btcpay/pos`, y el `/api/btcpay/webhook` para manejar notificaciones asíncronas con firmas HMAC seguras y flujos de actualización de pedidos.
+- ✅ **Chat con Sir-Loin (IA)**: Implementado el endpoint `/api/chat` con la lógica de integración de Groq (`llama-3.3-70b-versatile`) y guardado histórico de la conversación en Postgres.
+- ✅ **Base de Datos y Modelado**: Configurada base de datos Postgres con Prisma Client (`prisma/schema.prisma` y `lib/prisma.ts`), estructurando los modelos de `Customer`, `Chat` y `Lead` y su relación.
+- ✅ **Alertas y Leads**: Integrado el sistema de captura de Leads con validación Zod en `/api/leads`, almacenamiento en base de datos Postgres y notificaciones en tiempo real a Telegram mediante `sendTelegramNotification`.
+- ✅ **Mejoras de Seguridad en Draft Mode**: Configurado el endpoint `/api/sanity/draft-mode` (GET/POST) y `/enable` con validación timing-safe y listas blancas de redireccionamiento seguro.
+- ✅ **Componentes Responsive**: Implementación de los menús interactivos responsive (`MobileMenu` y `MobileFilterSheet`).
+
 ### 2026-07-07
 - ✅ Corrección de versiones inválidas en `package.json` (`next`, `@sanity/image-url`, `qrcode.react`, `lenis`, `typescript`)
 - ✅ `npm install` exitoso con `--legacy-peer-deps`
@@ -435,10 +452,7 @@ sns-grills-lite/
 - ✅ Schemas Sanity completos: 8 documentos + 6 objetos
 - ✅ Queries GROQ completas para todos los tipos de contenido
 - ✅ Nuevo schema `event.ts` (5.8 KB) — no estaba en el mapa anterior
-- 🔲 **Pendiente**: Blog (`/blog`, `/blog/:slug`), Eventos (`/eventos`), Nosotros (`/nosotros`)
-- 🔲 **Pendiente Fase 4**: BTCPay API routes, Chat IA, Telegram, base de datos leads (Prisma/Neon)
-- 🔲 **Pendiente**: Stubs de componentes (`MobileMenu`, `MobileFilterSheet`, `SanityImage`, `PortableTextRenderer`, `VirtualAssistant`, etc.)
 
 ---
 
-*Leyenda: ✅ Implementado · 🔲 Stub / Pendiente*
+*Leyenda: ✅ Implementado · ⚠️ En desarrollo / Parcial · 🔲 Stub / Pendiente*

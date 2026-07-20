@@ -1,7 +1,7 @@
 // components/sanity/SanityImage.tsx
 import Image from 'next/image';
 import { urlFor } from '@/sanity/lib/image';
-import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import type { SanityImageSource } from '@sanity/image-url';
 import { cn } from '@/lib/utils/cn';
 
 interface SanityImageProps {

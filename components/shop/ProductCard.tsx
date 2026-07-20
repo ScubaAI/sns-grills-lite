@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Flame, Star, Zap, Eye } from 'lucide-react';
+import { Flame, Star, Zap, Eye, ShoppingCart } from 'lucide-react';
 import { Card, CardContent, CardFooter } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { useCartContext } from '@/components/shop/CartProvider';
 
 interface ProductCardProps {
   id: string;
@@ -31,6 +32,21 @@ export function ProductCard({
   rating = 5,
   badge,
 }: ProductCardProps) {
+  const { addItem, setIsOpen: setIsCartOpen } = useCartContext();
+
+  const handleAddToCart = () => {
+    addItem({
+      id: slug,
+      name,
+      slug,
+      price,
+      currency,
+      image,
+      category,
+    });
+    setIsCartOpen(true);
+  };
+
   return (
     <Card variant="product" padding="none" hoverable className="h-full flex flex-col group">
       {/* ============================================
@@ -135,9 +151,14 @@ export function ProductCard({
               Cotizar
             </Link>
           </Button>
-          <Button variant="btc" size="sm" className="flex-1 text-[10px]">
-            <Zap size={12} className="mr-1" />
-            Pagar con BTC
+          <Button 
+            variant="btc" 
+            size="sm" 
+            className="flex-1 text-[10px]"
+            onClick={handleAddToCart}
+          >
+            <ShoppingCart size={12} className="mr-1" />
+            Agregar
           </Button>
         </div>
       </CardFooter>

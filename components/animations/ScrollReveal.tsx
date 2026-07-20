@@ -159,37 +159,43 @@ export function ScrollReveal({
 // 🎯 COMPONENTES PRE-CONFIGURADOS
 // ============================================
 
+interface PreConfiguredRevealProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}
+
 /** Revelado tipo "Fuego" - Dramático con blur */
-export function FlameReveal({ children, className }: { children: ReactNode; className?: string }) {
+export function FlameReveal({ children, className, delay = 0 }: PreConfiguredRevealProps) {
   return (
-    <ScrollReveal variant="flame-rise" easing="fire" duration={1} className={className}>
+    <ScrollReveal variant="flame-rise" easing="fire" duration={1} delay={delay} className={className}>
       {children}
     </ScrollReveal>
   );
 }
 
 /** Revelado tipo "Piedra" - Clip-path dramático */
-export function StoneReveal({ children, className }: { children: ReactNode; className?: string }) {
+export function StoneReveal({ children, className, delay = 0 }: PreConfiguredRevealProps) {
   return (
-    <ScrollReveal variant="stone-reveal" easing="coal" duration={0.8} className={className}>
+    <ScrollReveal variant="stone-reveal" easing="coal" duration={0.8} delay={delay} className={className}>
       {children}
     </ScrollReveal>
   );
 }
 
 /** Revelado tipo "Humo" - Suave y etéreo */
-export function SmokeReveal({ children, className }: { children: ReactNode; className?: string }) {
+export function SmokeReveal({ children, className, delay = 0 }: PreConfiguredRevealProps) {
   return (
-    <ScrollReveal variant="fade-up" easing="smoke" duration={1.2} className={className}>
+    <ScrollReveal variant="fade-up" easing="smoke" duration={1.2} delay={delay} className={className}>
       {children}
     </ScrollReveal>
   );
 }
 
 /** Revelado tipo "Cinematográfico" - Dramático y controlado */
-export function CinematicReveal({ children, className }: { children: ReactNode; className?: string }) {
+export function CinematicReveal({ children, className, delay = 0 }: PreConfiguredRevealProps) {
   return (
-    <ScrollReveal variant="fade-up" easing="cinematic" duration={1.2} className={className}>
+    <ScrollReveal variant="fade-up" easing="cinematic" duration={1.2} delay={delay} className={className}>
       {children}
     </ScrollReveal>
   );

@@ -72,7 +72,7 @@ export function HeatDistortion({
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glRef = useRef<WebGLRenderingContext | null>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
   const textureRef = useRef<WebGLTexture | null>(null);
   const startTimeRef = useRef<number>(Date.now());
 

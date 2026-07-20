@@ -22,7 +22,7 @@ interface Particle {
 
 export function EmberCanvas({ className, particleCount = 60 }: EmberCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
   const particlesRef = useRef<Particle[]>([]);
 
   useEffect(() => {

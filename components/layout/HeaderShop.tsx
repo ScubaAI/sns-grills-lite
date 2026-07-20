@@ -7,10 +7,7 @@ import { Menu, X, Flame, Search, ShoppingCart, User } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-
-// ============================================
-// 🧭 NAVEGACIÓN DE TIENDA
-// ============================================
+import { useCartContext } from '@/components/shop/CartProvider';
 
 const shopNavigation = [
   { name: 'Catálogo', href: '/catalogo' },
@@ -24,12 +21,12 @@ export function HeaderShop() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const { itemCount, setIsOpen: setIsCartOpen } = useCartContext();
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -45,7 +42,6 @@ export function HeaderShop() {
     >
       <div className="container-sns">
         <div className="flex items-center justify-between h-20">
-          
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative">
@@ -59,7 +55,7 @@ export function HeaderShop() {
               <span className="font-oswald text-2xl font-bold text-charcoal-dark dark:text-limestone-light leading-none">
                 SnS Grills
               </span>
-              <span className="font-inter text-xs text-earth-stone dark:text-limestone-dark leading-none mt-1">
+              <span className="font-inter text-xs text-earth-stone dark:text-earth-dark leading-none mt-1">
                 Mérida
               </span>
             </div>
@@ -91,16 +87,18 @@ export function HeaderShop() {
             </button>
 
             {/* Cart */}
-            <Link
-              href="/catalogo"
+            <button
+              onClick={() => setIsCartOpen(true)}
               className="relative p-2 rounded-lg text-earth-brown dark:text-limestone-light hover:bg-limestone-medium dark:hover:bg-charcoal-light transition-colors"
               aria-label="Carrito"
             >
               <ShoppingCart size={20} />
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-fire-orange text-white text-xs font-bold rounded-full flex items-center justify-center">
-                0
-              </span>
-            </Link>
+              {itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-fire-orange text-white text-xs font-bold rounded-full flex items-center justify-center">
+                  {itemCount > 9 ? '9+' : itemCount}
+                </span>
+              )}
+            </button>
 
             {/* User */}
             <Link
